@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #141414;
+            color: white;
+        }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #0f5132; border: 1px solid #198754; }
+        .error { background: #842029; border: 1px solid #dc3545; }
+        .loading { background: #664d03; border: 1px solid #ffc107; }
+        pre { background: #000; padding: 15px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🎬 TMDB API Test</h1>
+    <div id="status" class="status loading">Testing API connection...</div>
+    <div id="result"></div>
+
+    <script>
+        const API_KEY = 'aa20534ceb15609678fca2c78cfa56f8';
+        const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
+
+        async function testAPI() {
+            const statusDiv = document.getElementById('status');
+            const resultDiv = document.getElementById('result');
+
+            try {
+                const response = await fetch(`${TMDB_BASE_URL}/trending/movie/week?api_key=${API_KEY}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                statusDiv.className = 'status success';
+                statusDiv.textContent = '✅ API is working! Found ' + data.results.length + ' trending movies';
+                
+                resultDiv.innerHTML = '<h2>Sample Movies:</h2><pre>' + 
+                    JSON.stringify(data.results.slice(0, 3).map(m => ({
+                        title: m.title,
+                        rating: m.vote_average,
+                        release_date: m.release_date
+                    })), null, 2) + '</pre>';
+                
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = '❌ API Error: ' + error.message;
+                resultDiv.innerHTML = '<pre>' + error.stack + '</pre>';
+            }
+        }
+
+        testAPI();
+    </script>
+</body>
+</html>

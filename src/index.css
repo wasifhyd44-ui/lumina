@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Netflix+Sans:wght@300;400;500;700;900&family=Inter:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-netflix-red: #e50914;
+  --color-netflix-black: #141414;
+  --color-netflix-gray: #808080;
+}
+
+@layer base {
+  body {
+    @apply bg-netflix-black text-white antialiased;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .netflix-button-primary {
+    @apply flex items-center gap-2 bg-white text-black px-6 py-2 rounded-md font-bold hover:bg-white/80 transition-all duration-200 shadow-lg;
+  }
+
+  .netflix-button-secondary {
+    @apply flex items-center gap-2 bg-netflix-gray/50 text-white px-6 py-2 rounded-md font-bold hover:bg-netflix-gray/40 transition-all duration-200 backdrop-blur-md;
+  }
+
+  .netflix-row-title {
+    @apply text-[1.4vw] font-bold text-[#e5e5e5] mb-2 px-[4%];
+  }
+
+  .netflix-card-shadow {
+    box-shadow: rgba(0, 0, 0, 0.75) 0px 3px 10px;
+  }
+
+  .netflix-nav-link {
+    @apply text-[#e5e5e5] text-sm font-normal hover:text-[#b3b3b3] transition-colors duration-300;
+  }
+
+  .netflix-nav-link.active {
+    @apply text-white font-bold;
+  }
+
+  /* Netflix-style card hover effect */
+  .netflix-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .netflix-card:hover {
+    transform: scale(1.05);
+    z-index: 10;
+  }
+
+  /* Smooth row scrolling */
+  .netflix-row {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Custom gradient overlays */
+  .gradient-overlay-top {
+    background: linear-gradient(180deg, rgba(20, 20, 20, 0.7) 10%, transparent);
+  }
+
+  .gradient-overlay-bottom {
+    background: linear-gradient(0deg, rgba(20, 20, 20, 1) 0%, transparent 50%);
+  }
+
+  .gradient-overlay-left {
+    background: linear-gradient(90deg, rgba(20, 20, 20, 0.7) 0%, transparent 50%);
+  }
+
+  .gradient-overlay-right {
+    background: linear-gradient(270deg, rgba(20, 20, 20, 0.7) 0%, transparent 50%);
+  }
+}

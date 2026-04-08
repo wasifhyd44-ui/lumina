@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "WatchHistory": {
+      "title": "Watch History",
+      "description": "Record of movies watched by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "movieId": { "type": "string" },
+        "title": { "type": "string" },
+        "genreIds": { "type": "array", "items": { "type": "integer" } },
+        "watchedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "movieId", "watchedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User's bookmarked movies.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "movieId": { "type": "string" },
+        "title": { "type": "string" },
+        "posterPath": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "movieId", "addedAt"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user data.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "preferences": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/history/{historyId}": {
+      "schema": "WatchHistory",
+      "description": "User watch logs"
+    },
+    "/favorites/{favoriteId}": {
+      "schema": "Favorite",
+      "description": "User bookmarks"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User account data"
+    }
+  }
+}
